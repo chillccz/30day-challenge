@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>30天全新自我挑战</title>
+<style>
+  /* ========== CSS Variables ========== */
+  :root {
+    --bg-start: #f5f7fa;
+    --bg-end: #c3cfe2;
+    --card-bg: #ffffff;
+    --card-bg2: #fafbff;
+    --text: #333333;
+    --text-secondary: #888888;
+    --text-muted: #bbbbbb;
+    --border: #e8e8f0;
+    --border-dashed: #dddddd;
+    --shadow: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-hover: 0 8px 25px rgba(0,0,0,0.08);
+    --gradient-start: #11998e;
+    --gradient-end: #38ef7d;
+    --number-bg: #f0f0f5;
+    --number-color: #999999;
+    --textarea-bg: #ffffff;
+    --input-border: #e8e8f0;
+    --overlay-bg: rgba(0,0,0,0.5);
+    --badge-bg: #f0f0f5;
+    --divider: #eeeeee;
+    --btn-hover-bg: #f8f9ff;
+    --completed-stripe: rgba(102,126,234,0.03);
+  }
+
+  [data-theme="dark"] {
+    --bg-start: #0f0f1a;
+    --bg-end: #1a1a35;
+    --card-bg: #1c1c3a;
+    --card-bg2: #1f1f40;
+    --text: #e0e0e8;
+    --text-secondary: #8888aa;
+    --text-muted: #555577;
+    --border: #2a2a50;
+    --border-dashed: #333360;
+    --shadow: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-hover: 0 8px 25px rgba(0,0,0,0.35);
+    --gradient-start: #38ef7d;
+    --gradient-end: #11998e;
+    --number-bg: #252550;
+    --number-color: #7777aa;
+    --textarea-bg: #181840;
+    --input-border: #2a2a55;
+    --overlay-bg: rgba(0,0,0,0.75);
+    --badge-bg: #252550;
+    --divider: #2a2a50;
+    --btn-hover-bg: #252550;
+    --completed-stripe: rgba(136,153,255,0.05);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    min-height: 100vh; color: var(--text);
+    transition: background 0.5s ease, color 0.3s ease;
+  }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 20px; }
+
+  /* ===== Header ===== */
+  .header { text-align: center; padding: 40px 20px 20px; position: relative; }
+  .header .emoji { font-size: 56px; margin-bottom: 12px; animation: float 3s ease-in-out infinite; display: inline-block; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .header h1 {
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 8px;
+  }
+  .header .subtitle { font-size: 14px; color: var(--text-secondary); }
+
+  /* Top bar */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px; gap: 8px;
+  }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card-bg); cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; color: var(--text-secondary);
+  }
+  .icon-btn:hover { border-color: var(--gradient-start); color: var(--gradient-start); background: var(--btn-hover-bg); }
+  .icon-btn.active { background: var(--gradient-start); color: white; border-color: transparent; }
+
+  /* Save indicator */
+  .save-indicator {
+    text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .save-indicator .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ecb71; transition: transform 0.3s; }
+  .save-indicator .dot.saved { animation: dotPulse 0.5s ease; }
+  @keyframes dotPulse { 0%{transform:scale(1)} 50%{transform:scale(2.5);background:var(--gradient-start)} 100%{transform:scale(1)} }
+
+  /* ===== Progress Card ===== */
+  .progress-card {
+    background: var(--card-bg); border-radius: 20px; padding: 24px; margin-bottom: 20px;
+    box-shadow: var(--shadow); transition: all 0.3s;
+  }
+  .progress-stats { display: flex; justify-content: space-around; align-items: center; margin-bottom: 18px; }
+  .stat { text-align: center; cursor: pointer; transition: transform 0.2s; }
+  .stat:hover { transform: scale(1.05); }
+  .stat .number {
+    font-size: 36px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat .label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .progress-bar-wrap { background: var(--badge-bg); border-radius: 10px; height: 10px; overflow: hidden; }
+  .progress-bar {
+    height: 100%; border-radius: 10px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  .progress-bar::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(200%)} }
+  .milestone { text-align: center; margin: 14px 0 4px; font-size: 13px; color: var(--gradient-start); font-weight: 500; min-height: 20px; }
+
+  /* Action row */
+  .action-row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .action-btn {
+    padding: 10px 18px; border-radius: 20px; border: 1px solid var(--border);
+    font-size: 13px; font-family: inherit; cursor: pointer; transition: all 0.3s;
+    background: var(--card-bg); color: var(--text-secondary);
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .action-btn:hover { border-color: var(--gradient-start); color: var(--gradient-start); background: var(--btn-hover-bg); }
+  .action-btn.primary { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color: white; border: none; font-weight: 600; }
+  .action-btn.primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102,126,234,0.3); }
+  .action-btn.accent { background: #ff9a56; color: white; border: none; font-weight: 600; animation: gentlePulse 2.5s ease-in-out infinite; }
+  @keyframes gentlePulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,154,86,0.4)} 50%{box-shadow:0 0 0 8px rgba(255,154,86,0)} }
+
+  /* ===== Calendar Heatmap ===== */
+  .calendar-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--overlay-bg); z-index: 1000; align-items: center; justify-content: center;
+  }
+  .calendar-modal.show { display: flex; }
+  .calendar-dialog {
+    background: var(--card-bg); border-radius: 20px; padding: 24px;
+    width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .calendar-dialog h3 { text-align: center; margin-bottom: 16px; font-size: 18px; }
+  .heatmap { display: flex; flex-direction: column; gap: 6px; }
+  .heatmap-month { margin-bottom: 8px; }
+  .heatmap-month-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+  .heatmap-grid { display: flex; gap: 3px; flex-wrap: wrap; }
+  .heatmap-day {
+    width: 28px; height: 28px; border-radius: 4px; font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--badge-bg); color: var(--text-muted);
+    transition: all 0.3s; cursor: default; position: relative;
+  }
+  .heatmap-day.level-1 { background: rgba(102,126,234,0.2); color: var(--gradient-start); }
+  .heatmap-day.level-2 { background: rgba(102,126,234,0.4); color: white; }
+  .heatmap-day.level-3 { background: rgba(102,126,234,0.7); color: white; }
+  .heatmap-day.level-4 { background: var(--gradient-start); color: white; font-weight: 700; }
+  .heatmap-legend { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 14px; font-size: 11px; color: var(--text-secondary); }
+  .heatmap-legend span { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .calendar-close {
+    display: block; margin: 16px auto 0; padding: 8px 24px;
+    border-radius: 20px; border: 1px solid var(--border);
+    background: var(--card-bg); cursor: pointer; font-family: inherit;
+    color: var(--text-secondary); font-size: 13px;
+  }
+
+  /* ===== Reminder Banner ===== */
+  .reminder-banner {
+    background: var(--card-bg); border-radius: 16px; padding: 16px 20px;
+    margin-bottom: 20px; box-shadow: var(--shadow); display: none;
+    align-items: center; gap: 12px; font-size: 13px; transition: all 0.3s;
+  }
+  .reminder-banner.show { display: flex; }
+  .reminder-banner .info { flex: 1; color: var(--text-secondary); line-height: 1.5; }
+  .reminder-banner .setup-btn {
+    padding: 8px 16px; border-radius: 16px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white; font-weight: 600; font-family: inherit; font-size: 12px; white-space: nowrap;
+  }
+  .reminder-banner .dismiss-btn {
+    background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px;
+    padding: 0 4px; line-height: 1;
+  }
+
+  /* ===== Task List ===== */
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .task-item {
+    background: var(--card-bg); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); transition: all 0.3s ease;
+  }
+  .task-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .task-item.completed { background: var(--card-bg2); }
+
+  .task-item.completed .task-text { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Sparkle container */
+  .sparkle-container { position: absolute; pointer-events: none; z-index: 10; }
+
+  .task-header {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+    cursor: pointer; user-select: none; position: relative;
+  }
+  .task-number {
+    width: 40px; height: 40px; border-radius: 12px; display: flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+    flex-shrink: 0; transition: all 0.3s ease;
+    background: var(--number-bg); color: var(--number-color);
+  }
+  .task-item.completed .task-number {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white;
+  }
+  .task-content { flex: 1; min-width: 0; }
+  .task-text { font-size: 16px; font-weight: 500; transition: color 0.3s ease; line-height: 1.4; }
+  .task-date { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  .checkbox-circle {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border-dashed);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .task-item.completed .checkbox-circle {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border-color: transparent;
+  }
+  .task-item.completed .checkbox-circle::after {
+    content: '✓'; color: white; font-size: 14px; font-weight: 700;
+  }
+
+  /* Detail Panel */
+  .task-detail {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    background: var(--card-bg2); border-top: 0px solid var(--divider);
+  }
+  .task-detail.open { max-height: 800px; border-top-width: 1px; }
+  .task-detail-inner { padding: 0 20px 18px; }
+
+  .reflection-label {
+    font-size: 13px; font-weight: 600; color: var(--gradient-start);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .reflection-textarea {
+    width: 100%; min-height: 70px; border: 1px solid var(--input-border);
+    border-radius: 10px; padding: 12px; font-size: 14px; font-family: inherit;
+    color: var(--text); resize: vertical; outline: none;
+    transition: border-color 0.3s; line-height: 1.6; background: var(--textarea-bg);
+  }
+  .reflection-textarea:focus { border-color: var(--gradient-start); }
+  .reflection-textarea::placeholder { color: var(--text-muted); }
+
+  .photo-section { margin-top: 12px; }
+  .photo-label {
+    font-size: 13px; font-weight: 600; color: var(--gradient-start);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .photo-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+  .photo-thumb {
+    width: 80px; height: 80px; border-radius: 10px; object-fit: cover;
+    border: 2px solid var(--border); cursor: pointer; transition: all 0.3s;
+    background: var(--badge-bg);
+  }
+  .photo-thumb:hover { border-color: var(--gradient-start); transform: scale(1.05); }
+  .photo-add-btn {
+    width: 80px; height: 80px; border-radius: 10px; border: 2px dashed var(--border-dashed);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.3s; background: transparent;
+    font-size: 28px; color: var(--text-muted); flex-shrink: 0;
+  }
+  .photo-add-btn:hover { border-color: var(--gradient-start); color: var(--gradient-start); background: var(--btn-hover-bg); }
+  .photo-thumb-wrap { position: relative; display: inline-block; }
+  .photo-delete-btn {
+    position: absolute; top: -8px; right: -8px; width: 22px; height: 22px;
+    border-radius: 50%; background: #ff6b6b; color: white; border: none;
+    font-size: 12px; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; opacity: 0; transition: opacity 0.2s;
+  }
+  .photo-thumb-wrap:hover .photo-delete-btn { opacity: 1; }
+
+  /* ===== Photo Viewer ===== */
+  .photo-viewer {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.92); z-index: 2000; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .photo-viewer.show { display: flex; }
+  .photo-viewer img { max-width: 92vw; max-height: 92vh; border-radius: 8px; }
+
+  /* ===== Export Overlay ===== */
+  .overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--overlay-bg); z-index: 1000; align-items: center; justify-content: center;
+  }
+  .overlay.show { display: flex; }
+  .dialog {
+    background: var(--card-bg); border-radius: 20px; padding: 30px;
+    max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center;
+  }
+  .dialog h3 { font-size: 20px; margin-bottom: 8px; }
+  .dialog p { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+  .dialog-options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    font-size: 14px; font-family: inherit; cursor: pointer; transition: all 0.3s;
+    background: var(--card-bg); text-align: left; display: flex; align-items: center;
+    gap: 12px; color: var(--text);
+  }
+  .option-btn:hover { border-color: var(--gradient-start); background: var(--btn-hover-bg); }
+  .option-btn .icon { font-size: 24px; }
+  .cancel-btn {
+    margin-top: 12px; background: none; border: none; color: var(--text-secondary);
+    font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .cancel-btn:hover { color: var(--text); }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: #333; color: white; padding: 12px 24px; border-radius: 24px;
+    font-size: 14px; z-index: 3000; animation: toastIn 0.3s ease; pointer-events: none;
+  }
+  [data-theme="dark"] .toast { background: #555; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* ===== Confetti ===== */
+  .confetti-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 999;
+  }
+  .confetti-piece {
+    position: absolute; border-radius: 3px;
+    animation: confettiFall 3s ease-in-out forwards;
+  }
+  @keyframes confettiFall {
+    0%{transform:translateY(-100px) rotate(0deg) scale(1); opacity:1}
+    100%{transform:translateY(105vh) rotate(720deg) scale(0); opacity:0}
+  }
+
+  /* Sparkle particle */
+  .sparkle {
+    position: absolute; pointer-events: none;
+    animation: sparkleBurst 0.7s ease-out forwards;
+  }
+  @keyframes sparkleBurst {
+    0%{transform:translate(0,0) scale(1); opacity:1}
+    100%{transform:translate(var(--sx),var(--sy)) scale(0); opacity:0}
+  }
+
+  /* ===== Footer ===== */
+  .footer { text-align: center; padding: 40px 20px 20px; color: var(--text-muted); font-size: 13px; }
+  .footer .complete-message {
+    display: none; color: var(--gradient-start); font-size: 16px; font-weight: 600;
+    margin-bottom: 8px; animation: fadeInUp 0.6s ease;
+  }
+  .footer .complete-message.show { display: block; }
+  @keyframes fadeInUp {
+    from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)}
+  }
+  .reset-btn {
+    display: block; margin: 20px auto 0; padding: 8px 20px;
+    background: none; border: 1px solid var(--border-dashed); border-radius: 20px;
+    color: var(--text-muted); font-size: 12px; cursor: pointer; transition: all 0.3s; font-family: inherit;
+  }
+  .reset-btn:hover { border-color: #ff6b6b; color: #ff6b6b; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 480px) {
+    .container { padding: 12px; }
+    .header { padding: 24px 12px 16px; }
+    .header h1 { font-size: 24px; }
+    .task-header { padding: 14px 16px; gap: 12px; }
+    .task-text { font-size: 15px; }
+    .action-btn { padding: 8px 14px; font-size: 12px; }
+    .photo-thumb, .photo-add-btn { width: 64px; height: 64px; }
+    .heatmap-day { width: 22px; height: 22px; font-size: 8px; }
+    .top-bar { margin-bottom: 0; }
+  }
+
+  @media print {
+    body { background: white !important; --text: #333; --text-secondary: #666; }
+    .header, .progress-card, .footer, .action-row, .confetti-container,
+    .photo-add-btn, .photo-delete-btn, .reset-btn, .checkbox-circle,
+    .top-bar, .save-indicator, .reminder-banner, .icon-btn { display: none !important; }
+    .task-item { break-inside: avoid; box-shadow: none; border: 1px solid #eee; margin-bottom: 8px; }
+    .task-item:hover { transform: none; }
+    .task-detail { max-height: none !important; border-top: 1px solid #eee; }
+    .reflection-textarea { border: none; resize: none; }
+    .container { max-width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+    <div style="flex:1"></div>
+    <button class="icon-btn" id="calendarBtn" onclick="openCalendar()" title="完成日历">📅</button>
+    <button class="icon-btn" id="reminderBtn" onclick="setupReminder()" title="每日提醒">🔔</button>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="emoji">🌟</div>
+    <h1>30天全新自我挑战</h1>
+    <p class="subtitle">重新找回生活中久违的兴奋感和生命的感受力</p>
+    <div class="save-indicator">
+      <span class="dot" id="saveDot"></span>
+      <span id="saveText">数据自动保存中</span>
+    </div>
+  </div>
+
+  <!-- Reminder Banner -->
+  <div class="reminder-banner" id="reminderBanner">
+    <span>🔔</span>
+    <span class="info">每天提醒自己完成一项挑战，保持前进的节奏</span>
+    <button class="setup-btn" onclick="setupReminder()">开启提醒</button>
+    <button class="dismiss-btn" onclick="dismissReminder()">✕</button>
+  </div>
+
+  <!-- Progress Card -->
+  <div class="progress-card">
+    <div class="progress-stats">
+      <div class="stat" onclick="openCalendar()">
+        <div class="number" id="completedCount">0</div>
+        <div class="label">已完成</div>
+      </div>
+      <div class="stat">
+        <div class="number" id="remainingCount">30</div>
+        <div class="label">待完成</div>
+      </div>
+      <div class="stat">
+        <div class="number" id="percentDisplay">0%</div>
+        <div class="label">完成率</div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+    <div class="milestone" id="milestone"></div>
+    <div class="action-row">
+      <button class="action-btn accent" onclick="pickRandom()">🎲 今日挑战推荐</button>
+      <button class="action-btn" id="sortToggleBtn" onclick="toggleSortMode()">🔢 按编号排序</button>
+    </div>
+    <div class="action-row" style="margin-top:8px;">
+      <button class="action-btn primary" onclick="openExport()">📋 导出全记录</button>
+      <button class="action-btn" onclick="backupData()">💾 备份数据</button>
+      <button class="action-btn" onclick="restoreData()">📥 恢复备份</button>
+    </div>
+  </div>
+
+  <!-- Task List -->
+  <div class="task-list" id="taskList"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="complete-message" id="completeMessage">🎉 恭喜你完成了全部30项挑战！你见到了一个不一样的自己！</div>
+    <button class="reset-btn" onclick="resetAll()">🔄 重置全部记录</button>
+    <p style="margin-top:16px;">完成顺序可随意调整 | 条件受限可自行调整内容</p>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-modal" id="calendarModal" onclick="if(event.target===this)closeCalendar()">
+  <div class="calendar-dialog" id="calendarContent"></div>
+</div>
+
+<!-- Export Overlay -->
+<div class="overlay" id="exportOverlay" onclick="if(event.target===this)closeExport()">
+  <div class="dialog">
+    <h3>📋 导出挑战记录</h3>
+    <p>选择导出格式</p>
+    <div class="dialog-options">
+      <button class="option-btn" onclick="doExport('print')">
+        <span class="icon">🖨️</span> <span><strong>打印 / 存为 PDF</strong><br><small>浏览器打印 → 另存为 PDF</small></span>
+      </button>
+      <button class="option-btn" onclick="doExport('copy')">
+        <span class="icon">📝</span> <span><strong>复制纯文本</strong><br><small>复制到剪贴板</small></span>
+      </button>
+      <button class="option-btn" onclick="doExport('html')">
+        <span class="icon">💾</span> <span><strong>下载 HTML 文件</strong><br><small>独立网页文件</small></span>
+      </button>
+    </div>
+    <button class="cancel-btn" onclick="closeExport()">取消</button>
+  </div>
+</div>
+
+<!-- Photo Viewer -->
+<div class="photo-viewer" id="photoViewer" onclick="closePhotoViewer()">
+  <img id="photoViewerImg" src="" alt="照片预览" />
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+<input type="file" id="hiddenPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelected(event)" />
+<input type="file" id="hiddenRestoreInput" accept=".json,application/json" style="display:none" onchange="handleRestoreFile(event)" />
+
+<script>
+// ============ Data ============
+const TASKS = [
+  { num: 1,  text: '去一间从来没去过的餐厅' },
+  { num: 2,  text: '换一个平时不常用的交通工具回家' },
+  { num: 3,  text: '跟一个一年（以及以上）没联系的老友聊天' },
+  { num: 4,  text: '一口气读完一本新的书' },
+  { num: 5,  text: '选一天，离开网络' },
+  { num: 6,  text: '比平常早起一个小时，吃丰盛的早餐' },
+  { num: 7,  text: '请家人外出吃饭（自己做一顿大餐）' },
+  { num: 8,  text: '点一杯从来没喝过的饮料' },
+  { num: 9,  text: '一个人看一场电影' },
+  { num: 10, text: '看隔壁桌吃什么自己就点什么' },
+  { num: 11, text: '写一封信给2024年的自己' },
+  { num: 12, text: '做一项手工（折纸乐高编织等）' },
+  { num: 13, text: '去海边或者森林亲近大自然' },
+  { num: 14, text: '和一个陌生人聊3句' },
+  { num: 15, text: '翻看老照片旧日记' },
+  { num: 16, text: '整理房间' },
+  { num: 17, text: '慢跑30分钟' },
+  { num: 18, text: '十点半睡觉' },
+  { num: 19, text: '跟家人说"我爱你"' },
+  { num: 20, text: '买一束花放在家里' },
+  { num: 21, text: '和好朋友去野餐' },
+  { num: 22, text: '拒绝别人' },
+  { num: 23, text: '跟朋友一起唱一场主题限定KTV' },
+  { num: 24, text: '不加班' },
+  { num: 25, text: '认识一个新朋友' },
+  { num: 26, text: '给好朋友/家人送一个礼物' },
+  { num: 27, text: '在好朋友家过夜聊八卦' },
+  { num: 28, text: '一个人逛街大采购' },
+  { num: 29, text: '化一个最完美的妆➕拍照' },
+  { num: 30, text: '把这30天的感受记下来' },
+];
+
+const MILESTONES = {
+  1:'好的开始是成功的一半！💪', 5:'已经完成 5 项了，做得很棒！🎯',
+  10:'三分之一啦！你正在改变 ✨', 15:'过半了！不一样的自己越来越近 🌈',
+  20:'完成三分之二，坚持就是胜利！🔥', 25:'最后冲刺阶段！🏃',
+  28:'只差最后 2 项了！🌟', 30:'全部完成！你见到了一个不一样的自己！🎉',
+};
+
+const STORAGE_KEY = '30day-challenge-data';
+const SORT_KEY = '30day-challenge-sort';
+const THEME_KEY = '30day-challenge-theme';
+const REMINDER_KEY = '30day-challenge-reminder';
+const MAX_PHOTOS = 3;
+const PHOTO_MAX_W = 600;
+let photoUploadTaskNum = null;
+
+// ============ Theme ============
+function detectTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'dark' || saved === 'light') return saved;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem(THEME_KEY, theme);
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+// ============ Persistence ============
+function loadState() {
+  try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : {}; }
+  catch { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); indicateSaved(); }
+  catch (e) {
+    if (e.name === 'QuotaExceededError') alert('⚠️ 存储空间不足！请删除一些照片后重试。');
+    else alert('⚠️ 保存失败：' + e.message);
+  }
+}
+let saveTimeout;
+function indicateSaved() {
+  const dot = document.getElementById('saveDot'), text = document.getElementById('saveText');
+  dot.classList.add('saved');
+  text.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => { dot.classList.remove('saved'); text.textContent = '数据自动保存中'; }, 2000);
+}
+
+// ============ Sort ============
+function getSortMode() { return localStorage.getItem(SORT_KEY) || 'number'; }
+function setSortMode(m) { localStorage.setItem(SORT_KEY, m); }
+function getSortedTasks(state) {
+  if (getSortMode() === 'number') return [...TASKS].sort((a,b) => a.num - b.num);
+  return [...TASKS].sort((a,b) => {
+    const aD = !!(state[a.num]||{}).completed, bD = !!(state[b.num]||{}).completed;
+    if (aD && bD) return ((state[a.num]||{}).completedOrder||0) - ((state[b.num]||{}).completedOrder||0);
+    if (aD) return -1; if (bD) return 1; return a.num - b.num;
+  });
+}
+function toggleSortMode() {
+  setSortMode(getSortMode() === 'completion' ? 'number' : 'completion');
+  updateSortButton(); render();
+}
+function updateSortButton() {
+  const btn = document.getElementById('sortToggleBtn');
+  if (getSortMode() === 'completion') { btn.textContent = '🕐 按完成时间排序'; btn.style.borderColor='var(--gradient-start)'; btn.style.color='var(--gradient-start)'; }
+  else { btn.textContent = '🔢 按编号排序'; btn.style.borderColor='var(--border)'; btn.style.color='var(--text-secondary)'; }
+}
+
+// ============ Toast ============
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition='opacity 0.3s'; setTimeout(()=>t.remove(),300); }, 2000);
+}
+
+// ============ Sparkle Animation ============
+function sparkleAt(el) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+  const colors = ['#667eea','#764ba2','#f5af19','#43e97b','#fa709a','#fee140','#30cfd0','#f093fb'];
+  for (let i=0; i<14; i++) {
+    const dot = document.createElement('div'); dot.className = 'sparkle';
+    const angle = Math.random()*Math.PI*2, dist = 30 + Math.random()*50;
+    dot.style.cssText = `left:${cx}px;top:${cy}px;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;border-radius:${Math.random()>.5?'50%':'2px'};background:${colors[Math.floor(Math.random()*colors.length)]};--sx:${Math.cos(angle)*dist}px;--sy:${Math.sin(angle)*dist}px;position:fixed;z-index:9999;`;
+    document.body.appendChild(dot);
+    setTimeout(()=>dot.remove(), 700);
+  }
+}
+
+// ============ Photo ============
+function triggerPhotoUpload(tn) { photoUploadTaskNum = tn; document.getElementById('hiddenPhotoInput').click(); }
+function handlePhotoSelected(e) {
+  const f = e.target.files[0]; if (!f || photoUploadTaskNum===null) return;
+  if (!f.type.startsWith('image/')) { alert('请选择图片文件'); return; }
+  const r = new FileReader();
+  r.onload = function(ev) { resizeAndStore(photoUploadTaskNum, ev.target.result); };
+  r.readAsDataURL(f); e.target.value = ''; photoUploadTaskNum = null;
+}
+function resizeAndStore(tn, dataUrl) {
+  const img = new Image();
+  img.onload = function() {
+    let w=img.width, h=img.height;
+    if (w>PHOTO_MAX_W) { h=Math.round(h*(PHOTO_MAX_W/w)); w=PHOTO_MAX_W; }
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    addPhoto(tn, c.toDataURL('image/jpeg',0.8));
+  }; img.src = dataUrl;
+}
+function addPhoto(tn, dataUrl) {
+  const s = loadState(); if (!s[tn]) return;
+  if (!s[tn].photos) s[tn].photos = [];
+  if (s[tn].photos.length >= MAX_PHOTOS) { alert('每个任务最多 '+MAX_PHOTOS+' 张照片'); return; }
+  s[tn].photos.push(dataUrl); saveState(s); render();
+}
+function deletePhoto(tn, idx) {
+  if (!confirm('确定删除这张照片吗？')) return;
+  const s = loadState();
+  if (s[tn]&&s[tn].photos) { s[tn].photos.splice(idx,1); saveState(s); render(); }
+}
+function viewPhoto(url) {
+  document.getElementById('photoViewerImg').src = url;
+  document.getElementById('photoViewer').classList.add('show');
+}
+function closePhotoViewer() { document.getElementById('photoViewer').classList.remove('show'); }
+
+// ============ Task Interaction ============
+function toggleTask(tn, e) {
+  if (e && (e.target.closest('.task-detail')||e.target.closest('textarea')||
+            e.target.closest('.photo-thumb')||e.target.closest('.photo-add-btn')||
+            e.target.closest('.photo-delete-btn'))) return;
+  const s = loadState(), cur = s[tn] || {};
+  if (cur.completed) {
+    if (!confirm(`确定将「${TASKS[tn-1].text}」标记为未完成吗？\n之前的笔记和照片不会被删除。`)) return;
+    cur.completed = false; s[tn] = cur;
+  } else {
+    const now = new Date();
+    s[tn] = {...cur, completed:true,
+      completedAt: now.getFullYear()+'/'+(now.getMonth()+1).toString().padStart(2,'0')+'/'+now.getDate().toString().padStart(2,'0'),
+      completedOrder: Date.now(), note: cur.note||'', photos: cur.photos||[] };
+
+    // Sparkle animation
+    setTimeout(() => {
+      const header = document.querySelector(`.task-header[data-task="${tn}"]`);
+      if (header) sparkleAt(header.querySelector('.checkbox-circle') || header);
+    }, 100);
+  }
+  saveState(s);
+  if (Object.values(s).filter(v=>v.completed).length===30) setTimeout(()=>launchConfetti(),400);
+  render();
+}
+function updateNote(tn, text) {
+  const s = loadState(); if (!s[tn]) s[tn] = {};
+  s[tn].note = text; saveState(s);
+}
+
+// ============ Random Picker ============
+function pickRandom() {
+  const s = loadState();
+  const pending = TASKS.filter(t => !(s[t.num]||{}).completed);
+  if (pending.length === 0) { toast('🎉 全部完成！太棒了！'); return; }
+  const pick = pending[Math.floor(Math.random() * pending.length)];
+
+  // Animate: flash the picked task
+  const cards = document.querySelectorAll('.task-item');
+  let targetCard = null;
+  cards.forEach(c => {
+    const h = c.querySelector('.task-header');
+    if (h && parseInt(h.dataset.task) === pick.num) targetCard = c;
+  });
+
+  if (targetCard) {
+    targetCard.scrollIntoView({behavior:'smooth',block:'center'});
+    targetCard.style.transform = 'scale(1.04)';
+    targetCard.style.boxShadow = '0 0 0 4px rgba(255,154,86,0.5)';
+    targetCard.style.borderRadius = '16px';
+    setTimeout(() => {
+      targetCard.style.transform = '';
+      targetCard.style.boxShadow = '';
+    }, 1500);
+  }
+
+  const btn = document.querySelector('.action-btn.accent');
+  const orig = btn.textContent;
+  btn.textContent = `🎯 今日推荐：#${pick.num} ${pick.text}`;
+  btn.style.background = 'linear-gradient(135deg, #43e97b, #38f9d7)';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 3000);
+}
+
+// ============ Calendar ============
+function openCalendar() {
+  const s = loadState();
+  // Build date→count map
+  const dateMap = {};
+  TASKS.forEach(t => {
+    if (s[t.num] && s[t.num].completed && s[t.num].completedAt) {
+      const d = s[t.num].completedAt; // "2026/7/28"
+      dateMap[d] = (dateMap[d]||0) + 1;
+    }
+  });
+
+  // Last 4 months
+  const now = new Date();
+  let html = '<h3>📅 完成日历</h3>';
+  const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+  for (let m=3; m>=0; m--) {
+    const ym = new Date(now.getFullYear(), now.getMonth()-m, 1);
+    const year = ym.getFullYear(), month = ym.getMonth();
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+    const firstDow = new Date(year, month, 1).getDay(); // 0=Sun
+
+    html += `<div class="heatmap-month"><div class="heatmap-month-label">${year}年 ${monthNames[month]}</div><div class="heatmap-grid">`;
+
+    // Empty cells for alignment
+    for (let i=0; i<firstDow; i++) html += '<div class="heatmap-day" style="background:transparent"></div>';
+
+    for (let d=1; d<=daysInMonth; d++) {
+      const dateStr = year+'/'+(month+1).toString().padStart(2,'0')+'/'+d.toString().padStart(2,'0');
+      const count = dateMap[dateStr] || 0;
+      let level = 0;
+      if (count===1) level=1; else if (count===2) level=2; else if (count===3) level=3; else if (count>=4) level=4;
+      const today = (d===now.getDate() && month===now.getMonth() && year===now.getFullYear()) ? ' today' : '';
+      html += `<div class="heatmap-day level-${level}${today}" title="${dateStr}: ${count||0}项完成" style="${today?'border:2px solid var(--gradient-start)':''}">${d}</div>`;
+    }
+    html += '</div></div>';
+  }
+
+  html += `<div class="heatmap-legend">
+    <span>少</span>
+    <span style="background:var(--badge-bg)"></span>
+    <span style="background:rgba(102,126,234,0.2)"></span>
+    <span style="background:rgba(102,126,234,0.4)"></span>
+    <span style="background:rgba(102,126,234,0.7)"></span>
+    <span style="background:var(--gradient-start)"></span>
+    <span>多</span>
+  </div>
+  <button class="calendar-close" onclick="closeCalendar()">关闭</button>`;
+
+  document.getElementById('calendarContent').innerHTML = html;
+  document.getElementById('calendarModal').classList.add('show');
+}
+function closeCalendar() { document.getElementById('calendarModal').classList.remove('show'); }
+
+// ============ Daily Reminder ============
+function setupReminder() {
+  if (!('Notification' in window)) { alert('你的浏览器不支持通知功能'); return; }
+  if (Notification.permission === 'granted') {
+    scheduleReminder();
+    document.getElementById('reminderBanner').classList.remove('show');
+    toast('✅ 每日提醒已开启');
+    return;
+  }
+  if (Notification.permission === 'denied') {
+    alert('通知权限已被拒绝，请在浏览器设置中允许通知后重试。');
+    return;
+  }
+  Notification.requestPermission().then(p => {
+    if (p === 'granted') {
+      scheduleReminder();
+      document.getElementById('reminderBanner').classList.remove('show');
+      toast('✅ 每日提醒已开启');
+    } else {
+      alert('需要允许通知才能开启每日提醒');
+    }
+  });
+}
+
+let reminderInterval = null;
+function scheduleReminder() {
+  localStorage.setItem(REMINDER_KEY, 'on');
+  if (reminderInterval) clearInterval(reminderInterval);
+  // Check every 30 minutes
+  reminderInterval = setInterval(() => {
+    const now = new Date();
+    // Notify at 9:00 AM
+    if (now.getHours() === 9 && now.getMinutes() < 30) {
+      const s = loadState();
+      const pending = TASKS.filter(t => !(s[t.num]||{}).completed).length;
+      if (pending > 0) {
+        new Notification('🌟 30天自我挑战', {
+          body: `还有 ${pending} 项挑战等你完成！今天试试新的吧～`,
+          icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌟</text></svg>',
+          tag: 'daily-challenge',
+          requireInteraction: false,
+        });
+      }
+    }
+  }, 30 * 60 * 1000);
+  // Fire once on setup
+  const now = new Date();
+  const s = loadState();
+  const pending = TASKS.filter(t => !(s[t.num]||{}).completed).length;
+  if (pending > 0) {
+    new Notification('🌟 30天自我挑战', {
+      body: `当前进度: ${30-pending}/30，还有 ${pending} 项等你完成！`,
+      tag: 'daily-challenge',
+    });
+  }
+}
+
+function dismissReminder() {
+  document.getElementById('reminderBanner').classList.remove('show');
+  localStorage.setItem(REMINDER_KEY, 'dismissed');
+}
+
+// ============ Backup / Restore ============
+function backupData() {
+  const s = loadState();
+  const blob = new Blob([JSON.stringify({version:1, date: new Date().toISOString(), data:s}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '30天挑战备份_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('✅ 备份文件已下载');
+}
+function restoreData() { document.getElementById('hiddenRestoreInput').click(); }
+function handleRestoreFile(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      const obj = JSON.parse(ev.target.result);
+      const data = obj.data || obj;
+      if (typeof data !== 'object') throw new Error('格式错误');
+      if (!confirm(`即将恢复备份数据（${Object.keys(data).filter(k=>data[k].completed).length||0} 项已完成），当前数据将被覆盖，确定继续？`)) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      toast('✅ 数据已恢复');
+      render();
+    } catch (err) { alert('❌ 文件格式不正确：' + err.message); }
+  };
+  r.readAsText(f); e.target.value = '';
+}
+
+// ============ Render ============
+function render() {
+  const s = loadState(), list = document.getElementById('taskList');
+  list.innerHTML = ''; let completedCount = 0;
+
+  getSortedTasks(s).forEach(task => {
+    const ts = s[task.num] || {}, done = !!ts.completed;
+    if (done) completedCount++;
+    const note = ts.note || '', date = ts.completedAt || '', photos = ts.photos || [];
+
+    const div = document.createElement('div');
+    div.className = 'task-item' + (done ? ' completed' : '');
+    div.innerHTML = `
+      <div class="task-header" data-task="${task.num}">
+        <div class="task-number">${String(task.num).padStart(2,'0')}</div>
+        <div class="task-content">
+          <div class="task-text">${task.text}</div>
+          ${done && date ? `<div class="task-date">📅 完成于 ${date}</div>` : ''}
+        </div>
+        <div class="checkbox-circle"></div>
+      </div>
+      ${done ? `
+      <div class="task-detail open" id="detail-${task.num}">
+        <div class="task-detail-inner">
+          <div class="reflection-label">💭 心得体会</div>
+          <textarea class="reflection-textarea" placeholder="记录下此刻的感受吧..." data-task="${task.num}">${esc(note)}</textarea>
+          <div class="photo-section">
+            <div class="photo-label">📸 照片记录 <small style="font-weight:400;color:var(--text-muted)">(${photos.length}/${MAX_PHOTOS})</small></div>
+            <div class="photo-grid">
+              ${photos.map((p,i)=>`<div class="photo-thumb-wrap"><img class="photo-thumb" src="${p}" alt="照片${i+1}" onclick="viewPhoto('${p}')"><button class="photo-delete-btn" data-task="${task.num}" data-idx="${i}">✕</button></div>`).join('')}
+              ${photos.length<MAX_PHOTOS?`<button class="photo-add-btn" data-task="${task.num}" title="添加照片">+</button>`:''}
+            </div>
+          </div>
+        </div>
+      </div>` : ''}`;
+
+    const header = div.querySelector('.task-header');
+    header.addEventListener('click', e => toggleTask(task.num, e));
+
+    const ta = div.querySelector('.reflection-textarea');
+    if (ta) { ta.addEventListener('input', e => updateNote(task.num, e.target.value)); ta.addEventListener('click', e => e.stopPropagation()); }
+
+    const addBtn = div.querySelector('.photo-add-btn');
+    if (addBtn) addBtn.addEventListener('click', e => { e.stopPropagation(); triggerPhotoUpload(task.num); });
+
+    div.querySelectorAll('.photo-delete-btn').forEach(b => {
+      b.addEventListener('click', e => { e.stopPropagation(); deletePhoto(parseInt(b.dataset.task), parseInt(b.dataset.idx)); });
+    });
+    div.querySelectorAll('.photo-thumb').forEach(i => i.addEventListener('click', e => e.stopPropagation()));
+
+    list.appendChild(div);
+  });
+
+  // Stats
+  const rem = 30-completedCount, pct = Math.round(completedCount/30*100);
+  document.getElementById('completedCount').textContent = completedCount;
+  document.getElementById('remainingCount').textContent = rem;
+  document.getElementById('percentDisplay').textContent = pct+'%';
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('milestone').textContent = MILESTONES[completedCount] || '';
+  const cm = document.getElementById('completeMessage');
+  if (completedCount===30) cm.classList.add('show'); else cm.classList.remove('show');
+}
+function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+// ============ Export ============
+function openExport() { document.getElementById('exportOverlay').classList.add('show'); }
+function closeExport() { document.getElementById('exportOverlay').classList.remove('show'); }
+function doExport(format) {
+  closeExport(); const s = loadState(), dateStr = new Date().toISOString().slice(0,10);
+  if (format==='print') {
+    const w=window.open('','_blank','width=800,height=600');
+    w.document.write(buildExportHTML(s,dateStr)); w.document.close(); setTimeout(()=>w.print(),500);
+  } else if (format==='copy') {
+    navigator.clipboard.writeText(buildExportText(s,dateStr)).then(()=>toast('✅ 已复制到剪贴板！')).catch(()=>alert('复制失败'));
+  } else if (format==='html') {
+    const b=new Blob([buildExportHTML(s,dateStr)],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download='30天挑战记录_'+dateStr+'.html'; a.click(); URL.revokeObjectURL(a.href);
+  }
+}
+function buildExportText(s, dateStr) {
+  const sorted=getSortedTasks(s), completed=sorted.filter(t=>s[t.num]&&s[t.num].completed), pending=sorted.filter(t=>!s[t.num]||!s[t.num].completed);
+  let lines=['═══════════════════════════','  30天全新自我挑战 - 记录','  导出日期: '+dateStr,'═══════════════════════════',''];
+  lines.push('✅ 已完成 ('+completed.length+'/30)','');
+  completed.forEach((t,i)=>{
+    const st=s[t.num]; lines.push(`  ${i+1}. ${t.text}${st.completedAt?' ['+st.completedAt+']':''}`);
+    if(st.note) lines.push('     心得: '+st.note);
+    if(st.photos&&st.photos.length) lines.push('     照片: '+st.photos.length+'张');
+    lines.push('');
+  });
+  if(pending.length){lines.push('📝 待完成 ('+pending.length+'/30)',''); pending.forEach(t=>lines.push('  '+t.num+'. '+t.text));}
+  lines.push('','═══════════════════════════','  继续加油！✨','═══════════════════════════');
+  return lines.join('\n');
+}
+function buildExportHTML(s, dateStr) {
+  const sorted=getSortedTasks(s), completed=sorted.filter(t=>s[t.num]&&s[t.num].completed);
+  const cardsHTML=sorted.map(t=>{
+    const st=s[t.num], done=st&&st.completed, note=(st&&st.note)||'', photos=(st&&st.photos)||[], date=(st&&st.completedAt)||'';
+    return `<div class="card ${done?'done':'pending'}"><div class="card-header"><span class="num">${String(t.num).padStart(2,'0')}</span><span class="status">${done?'✅':'⬜'}</span><span class="text">${t.text}</span>${date?`<span class="date">${date}</span>`:''}</div>${note?`<div class="note">💭 ${note}</div>`:''}${photos.length?`<div class="photos">${photos.map(p=>`<img src="${p}" class="photo"/>`).join('')}</div>`:''}</div>`;
+  }).join('');
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>30天挑战记录 - ${dateStr}</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:680px;margin:0 auto;padding:40px 20px;color:#333}h1{text-align:center;font-size:24px;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#999;margin-bottom:30px}.summary{text-align:center;margin-bottom:30px;font-size:15px}.card{border:1px solid #eee;border-radius:12px;padding:16px 20px;margin-bottom:10px;break-inside:avoid}.card.done{background:#fafbff}.card-header{display:flex;align-items:center;gap:12px;font-size:15px}.num{font-weight:700;color:#667eea;min-width:24px}.text{flex:1}.card.done .text{text-decoration:line-through;color:#bbb}.date{font-size:12px;color:#ccc}.note{margin-top:10px;padding:10px;background:#f8f9fc;border-radius:8px;font-size:14px;color:#666;line-height:1.6}.photos{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.photo{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #eee}.footer-text{text-align:center;margin-top:40px;color:#ccc;font-size:13px}@media print{.card{break-inside:avoid}}</style></head><body><h1>🌟 30天全新自我挑战</h1><p class="sub">导出日期: ${dateStr} | 完成 ${completed.length}/30</p><div class="summary">✅ ${completed.length} 项已完成 &nbsp;|&nbsp; 📝 ${30-completed.length} 项待完成 &nbsp;|&nbsp; 📊 ${Math.round(completed.length/30*100)}%</div>${cardsHTML}<p class="footer-text">继续加油，见到不一样的自己！✨</p></body></html>`;
+}
+
+// ============ Reset ============
+function resetAll() {
+  if (confirm('确定要重置所有记录吗？\n\n此操作将清除所有完成状态、笔记和照片，且不可恢复。\n建议先「备份数据」再重置。')) {
+    localStorage.removeItem(STORAGE_KEY); render(); indicateSaved();
+  }
+}
+
+// ============ Confetti ============
+function launchConfetti() {
+  const c=document.getElementById('confetti'), cols=['#667eea','#764ba2','#f093fb','#f5af19','#43e97b','#fa709a','#fee140','#30cfd0'];
+  for(let i=0;i<80;i++){const p=document.createElement('div');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.backgroundColor=cols[Math.floor(Math.random()*cols.length)];p.style.animationDelay=Math.random()*2+'s';p.style.animationDuration=(2+Math.random()*3)+'s';p.style.width=(6+Math.random()*14)+'px';p.style.height=(6+Math.random()*14)+'px';p.style.borderRadius=Math.random()>.5?'50%':'3px';c.appendChild(p);setTimeout(()=>p.remove(),5000);}
+}
+
+// ============ Keyboard ============
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') { closePhotoViewer(); closeExport(); closeCalendar(); }
+});
+
+// ============ Init ============
+applyTheme(detectTheme());
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches?'dark':'light');
+});
+updateSortButton();
+render();
+
+// Show initial state
+const initState = loadState();
+if (Object.keys(initState).length>0) {
+  document.getElementById('saveText').textContent = '已加载之前的记录 ✨';
+  setTimeout(()=>document.getElementById('saveText').textContent='数据自动保存中',2500);
+}
+
+// Auto-resume reminder if enabled
+if (localStorage.getItem(REMINDER_KEY)==='on' && 'Notification' in window && Notification.permission==='granted') {
+  scheduleReminder();
+}
+
+// Show reminder banner if not dismissed and not already on
+if (localStorage.getItem(REMINDER_KEY)!=='on' && localStorage.getItem(REMINDER_KEY)!=='dismissed') {
+  document.getElementById('reminderBanner').classList.add('show');
+}
+</script>
+</body>
+</html>
